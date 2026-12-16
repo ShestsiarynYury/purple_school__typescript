@@ -1,0 +1,1 @@
+typescritp repo for purple school
