@@ -30,13 +30,13 @@ var TENTHS_LESS_THAN_HUNDRED = [
  * @param {boolean} [asOrdinal] - Deprecated, use toWordsOrdinal() instead!
  * @returns {string}
  */
-function toWords(count:number, asOrdinal?:boolean) {
+function toWords(count:number | string, asOrdinal?:boolean) :string {
     var words;
     var num = parseInt(String(count), 10);
 
     if (!isFinite(num)) {
         throw new TypeError(
-            'Not a finite number: ' +  count + ' (' + 'typeof number' + ')'
+            'Not a finite number: ' +  count + ' (' + typeof count + ')'
         );
     }
     if (!isSafeNumber(num)) {
@@ -48,7 +48,7 @@ function toWords(count:number, asOrdinal?:boolean) {
     return asOrdinal ? makeOrdinal(words) : words;
 }
 
-function generateWords(count: number, words?: string[]) {
+function generateWords(count: number, words?: string[]): string {
      let word: string = '';
      let remainder: number = 0;
 
