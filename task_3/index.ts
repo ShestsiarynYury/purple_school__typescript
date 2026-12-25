@@ -48,7 +48,7 @@ function toWords(count:number, asOrdinal?:boolean) {
     return asOrdinal ? makeOrdinal(words) : words;
 }
 
-function generateWords(count: number, words: string[] = []) {
+function generateWords(count: number, words?: string[]) {
      let word: string = '';
      let remainder: number = 0;
 
