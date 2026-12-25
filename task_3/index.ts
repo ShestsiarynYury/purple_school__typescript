@@ -30,7 +30,7 @@ var TENTHS_LESS_THAN_HUNDRED = [
  * @param {boolean} [asOrdinal] - Deprecated, use toWordsOrdinal() instead!
  * @returns {string}
  */
-function toWords(count:number, asOrdinal:boolean) {
+function toWords(count:number, asOrdinal?:boolean) {
     var words;
     var num = parseInt(String(count), 10);
 
@@ -47,10 +47,10 @@ function toWords(count:number, asOrdinal:boolean) {
     words = generateWords(num);
     return asOrdinal ? makeOrdinal(words) : words;
 }
-let remainder: number;
-function generateWords(count: number, a?: number) {
-     let word,
-        words = arguments[1];
+
+function generateWords(count: number, words: string[] = []) {
+     let word: string = '';
+     let remainder: number = 0;
 
     // We’re done
     if (count === 0) {
