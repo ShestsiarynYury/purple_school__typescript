@@ -49,8 +49,9 @@ interface User {
 }
 
 enum Role {
-    Admin = 'Admin',
-    User = 'User'
+    Admin = 'admin',
+    User = 'user',
+    Moderator = 'moderator'
 }
 
 interface Address {
@@ -72,11 +73,11 @@ interface Hair {
 }
 
 enum Gender {
-    Female = 'Female',
-    Male = 'Male',
+    Female = 'female',
+    Male = 'male',
 }
 
-async function getUsers() {
+async function getUsers(): Promise<Data | undefined> {
   try {
     const response = await fetch('https://dummyjson.com/users');
     
@@ -85,11 +86,20 @@ async function getUsers() {
       throw new Error(`HTTP error! Status: ${response.status}`);
     }
 
-    const data = await response.json();
+    const data = await response.json() as Data;
     console.log(data);
+    return data;
   } catch (error: unknown) {
     console.error('Request failed:', error);
   }
 }
 
-getUsers();
+getUsers().then(data => {
+    data?.users.forEach((user) => {
+        console.log(user.lastName);
+        console.log(user.firstName);
+        console.log(user.age);
+        console.log(user.gender);
+        console.log(user.role);
+    });
+});
